@@ -1,0 +1,85 @@
+1. Cài đặt công cụ làm việc với csdl mysql
+	- Tải và cài mysql
+	- Tải và cài mysql workbench
+	
+Lúc cài mysql đặt password cho user root
+
+
+2. Thực thể:
+	Là các đối tượng trong thế giới thực
+	Lớp thực thể để lưu thông tin danh sách các thực thể
+	
+Ví dụ các lớp thực thể:
+	Lớp thực thể SinhVien -> Tạo 1 bảng sinh_vien
+	Lớp thực thể LopHoc -> Tạo 1 bảng lop_hoc
+	Lớp thực thể MonHoc -> Tạo 1 bảng mon_hoc
+	Lớp thực thể DiemThi -> Tạo 1 bảng diem_thi
+	
+3. Thuộc tính thực thể:
+	Là các dữ liệu để xác định thực thể
+Ví dụ:
+	lớp thực thể sinh_vien có các thuộc tính:
+	- ma_sv
+	- ho_ten
+	- gioi_tinh
+	- ngay_sinh
+	- que_quan
+	- phone
+	- email
+	- status (1 - active; 0 - nonactive)
+	
+	Lớp thực thể lop_hoc có các thuộc tính:
+	- ma_lop
+	- ten_lop
+	- ngay_khai_giang
+	- nam_du_kien_ket_thuc
+	- mo_ta
+	
+4. Mối quan hệ giữa các thực thể:
+	Thường thể hiện các mối quan hệ: có hoặc thuộc về
+	Ví dụ:
+		1 lớp học CÓ nhiều sinh viên
+		1 đơn hàng CÓ nhiều đơn hàng chi tiết
+		1 sản phẩm THUỘC VỀ nhiều đơn hàng chi tiết
+
+
+XÁC ĐỊNH CÁC THỰC THỂ THUỘC DỰ ÁN BÁN HÀNG
+
+1. Danh mục hàng hoá (categories)
+	- ma_danh_muc		: cate_id
+	- ten_danh_muc		: cate_name
+	- mo_ta				: description
+	- anh				: image
+	- trang_thai		: status
+
+2. Nhà sản xuất (producers)
+	- ma_nha_san_xuat	: producer_id
+	- ten_nha_san_xuat	: producer_name
+	- dia_chi			: address
+	- so_dien_thoai		: phone
+	- nguoi_dai_dien	: representative_name
+	- trang_thai		: status
+
+3. Sản phẩm (products)
+	- ma_san_pham		: prod_id	-> primary key
+	- ten_san_pham		: prod_name	-> not null
+	- ma_danh_muc		: cate_id	-> Khoá ngoại: foreign key (cate_id) references categories(cate_id)
+	- ma_nha_san_xuat	: producer_id -> Khoá ngoại
+	- ngay_nhap_hang	: import_date
+	- so_luong			: quantity
+	- don_gia_nhap		: import_price
+	- anh_san_pham		: product_image
+	
+-> Có thêm các thực thể: Đơn hàng; Chi tiết đơn hàng
+
+CÁC KIỂU DỮ LIỆU TRONG MYSQL:
+1. int		: Số nguyên (-3,-2,0,1,2,3,...)
+2. float	: Số thực (2.34, 3.35,...)
+3. double	: số thực dài
+4. tinyint	: Số nguyên nhỏ (thường lưu dữ liệu của trường trạng thái)
+5. bit		: Chỉ có 2 giá trị 0,1
+6. varchar(n)	: Kiểu ký tự
+7. char(n)	: Kiểu ký tự (độ rộng fix cứng với tất cả các bản ghi dữ liệu ở trường đó)
+			-> Hay đặt với các mã
+8. date		: ngày tháng năm
+9. datetime	: Ngày tháng năm giờ phút giây
